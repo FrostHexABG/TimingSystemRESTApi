@@ -25,6 +25,20 @@ Registered when [DailyGP](https://github.com/M2B5/DailyGP) is installed.
 | `/api/v4/readonly/dailygp/stats/:uuidorusername` | One driver's wins, current streak and highest streak |
 | `/api/v4/readonly/dailygp/excluded-tracks` | The track ids currently held back from the draw, and the queue length |
 
+#### CotD
+
+Registered when CotD (Cup of the Day) is installed.
+
+| Route | Returns |
+|-------|---------|
+| `/api/v4/readonly/cotd` | The cup as it stands: state, track, target duration, driver cap, qualifying time left, the current sprint (number, laps and how many it eliminates) and the drivers in the current session |
+| `/api/v4/readonly/cotd/results/latest` | The classification of the most recent cup, with the last sprint each driver took part in (404 before the first cup) |
+| `/api/v4/readonly/cotd/stats` | Every winner's wins and streaks, most wins first |
+| `/api/v4/readonly/cotd/stats/:uuidorusername` | One driver's wins, current streak and highest streak |
+| `/api/v4/readonly/cotd/excluded-tracks` | The track ids currently held back from the draw, and the queue length |
+
+Sprint 1 is the warmup. `sprint_number` and `sprint_laps` are 0 until it starts.
+
 #### PartyTS duels
 
 Registered when [PartyTS](https://github.com/2818/PartyTS) is installed.

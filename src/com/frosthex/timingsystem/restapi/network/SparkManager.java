@@ -23,6 +23,7 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.inventory.ItemStack;
 
 import com.frosthex.timingsystem.restapi.TimingSystemRESTApiPlugin;
+import com.frosthex.timingsystem.restapi.integrations.CotDRoutes;
 import com.frosthex.timingsystem.restapi.integrations.DailyGPRoutes;
 import com.frosthex.timingsystem.restapi.integrations.PartyTSRoutes;
 import com.frosthex.timingsystem.restapi.utils.Messager;
@@ -539,6 +540,12 @@ public class SparkManager {
 			registerOptionalRoutes("DailyGP", DailyGPRoutes::register);
 		} else {
 			Messager.msgConsole("&7DailyGP isn't installed, so its routes were skipped.");
+		}
+
+		if (Bukkit.getPluginManager().isPluginEnabled("CotD")) {
+			registerOptionalRoutes("CotD", CotDRoutes::register);
+		} else {
+			Messager.msgConsole("&7CotD isn't installed, so its routes were skipped.");
 		}
 
 		if (Bukkit.getPluginManager().isPluginEnabled("PartyTS")) {
